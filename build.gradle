@@ -17,14 +17,17 @@ repositories {
 
 dependencies {
     implementation 'com.h2database:h2:2.2.224'
-
-    // Flyway: ядро (підтримка H2 вбудована у flyway-core)
     implementation 'org.flywaydb:flyway-core:10.22.0'
-
-    // Простий SLF4J-біндинг, щоб Flyway виводив лог міграцій у консоль
     implementation 'org.slf4j:slf4j-simple:2.0.16'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 application {
     mainClass = 'com.homework.Main'
+}
+
+test {
+    useJUnitPlatform()
 }
