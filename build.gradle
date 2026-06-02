@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.homework'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.h2database:h2:2.2.224'
+
+    // Flyway: ядро (підтримка H2 вбудована у flyway-core)
+    implementation 'org.flywaydb:flyway-core:10.22.0'
+
+    // Простий SLF4J-біндинг, щоб Flyway виводив лог міграцій у консоль
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
+}
+
+application {
+    mainClass = 'com.homework.Main'
+}
